@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>個人資料管理制度內部自我檢查表填寫指引 — 義大國際高中</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:       #1A3A6B;
+  --blue:       #1E5FA8;
+  --sky:        #3A85C8;
+  --ice:        #D6E8F7;
+  --ice-light:  #EEF6FD;
+  --white:      #FFFFFF;
+  --offwhite:   #F8FAFC;
+  --gray-100:   #F1F5F9;
+  --gray-200:   #E2EAF2;
+  --gray-400:   #94A3B8;
+  --gray-600:   #475569;
+  --gray-800:   #1E293B;
+  --green:      #15803D;
+  --green-bg:   #DCFCE7;
+  --amber:      #B45309;
+  --amber-bg:   #FEF3C7;
+  --sidebar-w:  260px;
+  --header-h:   64px;
+  --radius:     8px;
+  --shadow-sm:  0 1px 3px rgba(26,58,107,0.08);
+  --shadow-md:  0 4px 12px rgba(26,58,107,0.12);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 15px; }
+
+body {
+  font-family: 'Noto Sans TC', sans-serif;
+  background: var(--offwhite);
+  color: var(--gray-800);
+  line-height: 1.7;
+}
+
+/* ── Top Header ─────────────────────────────────────── */
+.site-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: var(--header-h);
+  background: var(--navy);
+  display: flex; align-items: center; gap: 16px;
+  padding: 0 24px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+.site-header .logo-badge {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--sky);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.site-header .logo-badge svg { width: 22px; height: 22px; fill: white; }
+.site-header .title-block { flex: 1; min-width: 0; }
+.site-header .title-main {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1rem; font-weight: 700;
+  color: white; line-height: 1.2;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.site-header .title-sub {
+  font-size: 0.72rem; color: #8AACCF; letter-spacing: 0.03em;
+}
+.header-search {
+  display: flex; align-items: center;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 6px;
+  padding: 6px 12px; gap: 8px;
+  width: 240px; flex-shrink: 0;
+}
+.header-search svg { width: 15px; height: 15px; fill: #8AACCF; flex-shrink: 0; }
+.header-search input {
+  background: none; border: none; outline: none;
+  color: white; font-size: 0.85rem; width: 100%;
+  font-family: 'Noto Sans TC', sans-serif;
+}
+.header-search input::placeholder { color: #6B91B8; }
+.header-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.btn-header {
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 6px; padding: 6px 12px;
+  color: white; font-size: 0.8rem; cursor: pointer;
+  font-family: 'Noto Sans TC', sans-serif;
+  transition: background 0.15s;
+}
+.btn-header:hover { background: rgba(255,255,255,0.18); }
+.btn-header svg { width: 14px; height: 14px; fill: currentColor; }
+
+/* ── Layout ─────────────────────────────────────────── */
+.layout {
+  display: flex;
+  padding-top: var(--header-h);
+  min-height: 100vh;
+}
+
+/* ── Sidebar ─────────────────────────────────────────── */
+.sidebar {
+  position: fixed;
+  top: var(--header-h); bottom: 0; left: 0;
+  width: var(--sidebar-w);
+  background: var(--white);
+  border-right: 1px solid var(--gray-200);
+  overflow-y: auto;
+  z-index: 50;
+  padding: 20px 0 80px;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--gray-200); border-radius: 4px; }
+
+.sidebar-label {
+  font-size: 0.68rem; font-weight: 600;
+  color: var(--gray-400); letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0 20px 8px;
+}
+.nav-section {
+  margin-bottom: 2px;
+}
+.nav-section-btn {
+  width: 100%; display: flex; align-items: center;
+  gap: 10px; padding: 9px 20px;
+  background: none; border: none; cursor: pointer;
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 0.82rem; font-weight: 500;
+  color: var(--gray-600);
+  text-align: left;
+  transition: color 0.15s, background 0.15s;
+}
+.nav-section-btn:hover { background: var(--ice-light); color: var(--blue); }
+.nav-section-btn.active { color: var(--blue); background: var(--ice-light); }
+.nav-num {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--gray-100);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem; font-weight: 700; flex-shrink: 0;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-section-btn.active .nav-num,
+.nav-section-btn:hover .nav-num { background: var(--blue); color: white; }
+.nav-title { flex: 1; line-height: 1.3; }
+.nav-count {
+  font-size: 0.68rem; color: var(--gray-400);
+  background: var(--gray-100); border-radius: 10px;
+  padding: 1px 7px; flex-shrink: 0;
+}
+.nav-chevron {
+  width: 14px; height: 14px; flex-shrink: 0;
+  transition: transform 0.2s;
+  color: var(--gray-400);
+}
+.nav-section-btn.open .nav-chevron { transform: rotate(90deg); }
+
+.nav-items { display: none; padding: 0 12px 4px 20px; }
+.nav-items.open { display: block; }
+.nav-item {
+  display: block; padding: 5px 8px 5px 14px;
+  font-size: 0.78rem; color: var(--gray-600);
+  text-decoration: none; border-radius: 4px;
+  border-left: 2px solid transparent;
+  transition: all 0.15s; line-height: 1.4;
+}
+.nav-item:hover { color: var(--blue); border-left-color: var(--sky); background: var(--ice-light); }
+.nav-item.active { color: var(--blue); border-left-color: var(--blue); background: var(--ice-light); font-weight: 500; }
+
+/* ── Main Content ───────────────────────────────────── */
+.main {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  padding: 36px 40px 80px;
+  max-width: calc(100% - var(--sidebar-w));
+}
+
+/* ── Page Intro ─────────────────────────────────────── */
+.page-intro {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+  border-radius: 12px;
+  padding: 32px 36px;
+  margin-bottom: 36px;
+  position: relative;
+  overflow: hidden;
+}
+.page-intro::before {
+  content: '';
+  position: absolute; top: -40px; right: -40px;
+  width: 200px; height: 200px; border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+}
+.page-intro::after {
+  content: '';
+  position: absolute; bottom: -30px; right: 80px;
+  width: 120px; height: 120px; border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+.page-intro h1 {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.4rem; font-weight: 700;
+  color: white; margin-bottom: 8px;
+  position: relative; z-index: 1;
+}
+.page-intro p {
+  font-size: 0.88rem; color: #B8D4EE;
+  line-height: 1.7; position: relative; z-index: 1;
+  max-width: 640px;
+}
+.intro-meta {
+  display: flex; gap: 20px; margin-top: 18px;
+  position: relative; z-index: 1;
+  flex-wrap: wrap;
+}
+.intro-badge {
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px; padding: 4px 12px;
+  font-size: 0.78rem; color: white;
+}
+.intro-badge svg { width: 13px; height: 13px; fill: #7FB8E0; }
+
+/* ── Legend ─────────────────────────────────────────── */
+.legend-bar {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 28px; flex-wrap: wrap;
+}
+.legend-label { font-size: 0.78rem; color: var(--gray-400); font-weight: 500; }
+.tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  border-radius: 4px; padding: 2px 8px;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.02em;
+}
+.tag-new     { background: var(--green-bg); color: var(--green); }
+.tag-changed { background: var(--amber-bg); color: var(--amber); }
+.tag-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* ── Section Block ──────────────────────────────────── */
+.section-block { margin-bottom: 32px; }
+
+.section-header {
+  display: flex; align-items: center;
+  gap: 14px; padding: 0;
+  cursor: pointer;
+  user-select: none;
+  margin-bottom: 0;
+  border-radius: var(--radius);
+  transition: opacity 0.15s;
+}
+.section-header:hover { opacity: 0.9; }
+
+.section-num-badge {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: var(--navy);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1rem; font-weight: 700; color: white;
+  flex-shrink: 0; box-shadow: var(--shadow-sm);
+}
+.section-title-block { flex: 1; }
+.section-title-zh {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.08rem; font-weight: 700;
+  color: var(--navy); line-height: 1.3;
+}
+.section-title-en {
+  font-size: 0.75rem; color: var(--gray-400); margin-top: 1px;
+}
+.section-meta {
+  display: flex; align-items: center; gap: 10px;
+}
+.section-q-count {
+  font-size: 0.75rem; color: var(--gray-400);
+  background: var(--gray-100); border-radius: 10px;
+  padding: 3px 10px;
+}
+.section-toggle {
+  width: 28px; height: 28px; border-radius: 6px;
+  background: var(--ice);
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s, transform 0.2s;
+  flex-shrink: 0;
+}
+.section-toggle svg { width: 14px; height: 14px; fill: var(--blue); transition: transform 0.25s; }
+.section-block.collapsed .section-toggle svg { transform: rotate(-90deg); }
+.section-divider {
+  height: 2px;
+  background: linear-gradient(90deg, var(--navy) 0%, var(--sky) 60%, transparent 100%);
+  border-radius: 2px; margin: 12px 0 16px;
+}
+.section-content { /* shown by default */ }
+.section-block.collapsed .section-content { display: none; }
+.section-block.collapsed .section-divider { display: none; }
+
+/* ── Question Card ──────────────────────────────────── */
+.q-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.q-card:hover { box-shadow: var(--shadow-md); }
+.q-card.highlight { outline: 2px solid var(--sky); }
+
+.q-header {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--gray-100);
+}
+.q-num {
+  width: 28px; height: 28px; border-radius: 6px;
+  background: var(--ice);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.78rem; font-weight: 700; color: var(--blue);
+  flex-shrink: 0; margin-top: 1px;
+}
+.q-title-wrap { flex: 1; }
+.q-title {
+  font-size: 0.95rem; font-weight: 600;
+  color: var(--navy); line-height: 1.55;
+}
+.q-tags { display: flex; gap: 6px; margin-top: 6px; }
+
+.q-body { padding: 0; }
+
+.q-section {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--gray-100);
+  display: flex; gap: 14px;
+}
+.q-section:last-child { border-bottom: none; }
+
+.q-section-icon {
+  width: 28px; height: 28px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px;
+}
+.icon-what    { background: #EFF6FF; }
+.icon-comply  { background: #F0FDF4; }
+.icon-na      { background: #FFF7ED; }
+.icon-doc     { background: #F5F3FF; }
+.icon-what    svg { fill: #3B82F6; }
+.icon-comply  svg { fill: #16A34A; }
+.icon-na      svg { fill: #EA580C; }
+.icon-doc     svg { fill: #7C3AED; }
+.q-section-icon svg { width: 15px; height: 15px; }
+
+.q-section-content { flex: 1; }
+.q-section-label {
+  font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  margin-bottom: 5px;
+}
+.label-what   { color: #3B82F6; }
+.label-comply { color: #16A34A; }
+.label-na     { color: #EA580C; }
+.label-doc    { color: #7C3AED; }
+
+.q-section-text {
+  font-size: 0.86rem; color: var(--gray-600); line-height: 1.75;
+}
+.q-section-text ul {
+  margin: 4px 0 0 4px; padding-left: 16px;
+}
+.q-section-text ul li { margin-bottom: 3px; }
+.q-section-text .em-text {
+  font-weight: 600; color: var(--navy);
+}
+
+/* ── Search Highlight ───────────────────────────────── */
+.search-hl { background: #FEF08A; border-radius: 2px; padding: 0 1px; }
+
+/* ── No Results ─────────────────────────────────────── */
+.no-results {
+  text-align: center; padding: 60px 20px;
+  color: var(--gray-400); font-size: 0.9rem;
+  display: none;
+}
+.no-results svg { width: 48px; height: 48px; fill: var(--gray-200); margin-bottom: 12px; display: block; margin: 0 auto 12px; }
+
+/* ── Back to Top ────────────────────────────────────── */
+.back-top {
+  position: fixed; bottom: 28px; right: 28px;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--blue);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; box-shadow: 0 4px 12px rgba(30,95,168,0.35);
+  transition: opacity 0.2s, transform 0.2s, background 0.15s;
+  opacity: 0; pointer-events: none; z-index: 200;
+  border: none;
+}
+.back-top.visible { opacity: 1; pointer-events: auto; }
+.back-top:hover { background: var(--navy); transform: translateY(-2px); }
+.back-top svg { width: 16px; height: 16px; fill: white; }
+
+/* ── Footer ─────────────────────────────────────────── */
+.site-footer {
+  background: var(--navy);
+  color: #8AACCF;
+  text-align: center;
+  padding: 20px 24px;
+  font-size: 0.78rem;
+  line-height: 1.8;
+  margin-left: var(--sidebar-w);
+}
+.site-footer strong { color: white; }
+
+/* ── Print ──────────────────────────────────────────── */
+@media print {
+  .site-header, .sidebar, .back-top, .header-actions { display: none !important; }
+  .layout { padding-top: 0; }
+  .main { margin-left: 0; max-width: 100%; padding: 20px; }
+  .site-footer { margin-left: 0; }
+  .section-block.collapsed .section-content { display: block !important; }
+  .section-block.collapsed .section-divider { display: block !important; }
+  .q-card { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+  .page-intro { background: var(--navy) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ── Responsive ─────────────────────────────────────── */
+@media (max-width: 768px) {
+  :root { --sidebar-w: 0px; }
+  .sidebar { transform: translateX(-260px); width: 260px; transition: transform 0.3s; }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; padding: 20px 16px 60px; max-width: 100%; }
+  .site-footer { margin-left: 0; }
+  .header-search { width: 160px; }
+  .site-header .title-sub { display: none; }
+  .menu-btn { display: flex !important; }
+}
+.menu-btn {
+  display: none;
+  align-items: center; justify-content: center;
+  width: 36px; height: 36px; background: none; border: none;
+  cursor: pointer; flex-shrink: 0;
+}
+.menu-btn svg { width: 20px; height: 20px; fill: white; }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="site-header">
+  <button class="menu-btn" id="menuBtn" aria-label="選單">
+    <svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+  </button>
+  <div class="logo-badge">
+    <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 4l6 2.67V11c0 3.83-2.63 7.43-6 8.64-3.37-1.21-6-4.81-6-8.64V7.67L12 5z"/></svg>
+  </div>
+  <div class="title-block">
+    <div class="title-main">個人資料管理制度內部自我檢查表填寫指引</div>
+    <div class="title-sub">I-Shou International School — Personal Data Management Checklist Guide</div>
+  </div>
+  <div class="header-search">
+    <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+    <input type="text" id="searchInput" placeholder="搜尋題目關鍵字…">
+  </div>
+  <div class="header-actions">
+    <button class="btn-header" onclick="window.print()">
+      <svg viewBox="0 0 24 24"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
+      列印
+    </button>
+  </div>
+</header>
+
+<!-- Layout -->
+<div class="layout">
+
+<!-- Sidebar -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-label">節次導覽</div>
+  <div id="navList"></div>
+</nav>
+
+<!-- Main -->
+<main class="main" id="mainContent">
+
+  <div class="page-intro">
+    <h1>填寫指引</h1>
+    <p>本指引說明各處室填寫「個人資料管理制度內部自我檢查表」時，每一題的判斷標準、常見不適用情境及建議佐證文件，協助各處室正確評估自身個資管理狀況。</p>
+    <div class="intro-meta">
+      <div class="intro-badge">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        共 24 題，分為 8 節
+      </div>
+      <div class="intro-badge">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        不符合或不適用請於備註欄說明原因
+      </div>
+      <div class="intro-badge">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+        填表期間：2025 年 6 月 1 日—6 月 30 日
+      </div>
+    </div>
+  </div>
+
+  <div class="legend-bar">
+    <span class="legend-label">圖例：</span>
+    <span class="tag tag-new"><span class="tag-dot"></span>新增題目</span>
+    <span class="tag tag-changed"><span class="tag-dot"></span>措辭調整</span>
+    <span style="font-size:0.78rem;color:var(--gray-400)">（無標籤表示與舊版相同）</span>
+  </div>
+
+  <div id="sectionsContainer"></div>
+  <div class="no-results" id="noResults">
+    <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+    找不到符合的題目
+  </div>
+
+</main>
+</div>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <strong>義大國際高中</strong>　個人資料管理　內部自我檢查表填寫指引　2026<br>
+  I-Shou International School — Internal Self-Assessment Checklist Filing Guide
+  <div style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.1);font-size:0.74rem;color:#6B91B8;max-width:680px;margin-left:auto;margin-right:auto;line-height:1.8;">
+    本指引所列之說明與建議僅供參考，各處室仍應依實際業務執行情形填寫對應內容；如對填寫內容有疑義，請洽個人資料保護專責單位人員確認。
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button class="back-top" id="backTop" aria-label="回到頂部">
+  <svg viewBox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
+</button>
+
+<script>
+// ── Data ─────────────────────────────────────────────
+const SECTIONS = [
+  {
+    id: "s1", num: "一", zh: "個人資料管理原則",
+    en: "Personal Data Management Principles",
+    questions: [
+      {
+        id: "q1-1", num: "1",
+        title: "是否依照本校「個人資料檔案安全維護計畫」之規定蒐集、處理及利用個人資料，並確實執行？",
+        tag: "changed",
+        what: "處室在日常業務中蒐集個資（例如收學生資料、家長同意書、教職員資料），有沒有按照學校的安全維護計畫規定來做，不是自己隨意蒐集。",
+        comply: ["處室知道自己保有哪些個資（有完成盤點清冊）", "蒐集個資有明確的業務目的，不超出必要範圍", "處室人員知道個資只能在特定目的範圍內使用"],
+        na: "此題對所有處室都適用，<strong>不應勾選不適用</strong>。",
+        doc: ["個人資料盤點清冊", "相關業務表單"]
+      },
+      {
+        id: "q1-2", num: "2",
+        title: "是否依照本校「個人資料檔案安全維護計畫」之規定辦理個資當事人權益行使相關作業？",
+        tag: "changed",
+        what: "如果有學生、家長或教職員要求查詢、更正、刪除自己的個資，處室有沒有按規定受理和處理。",
+        comply: ["處室知道個資請求要轉給哪個窗口（學生個資→發展事務處；教職員個資→人事室）", "若曾收到當事人請求，有依規定處理並留存紀錄"],
+        na: "此題對所有處室都適用，<strong>不應勾選不適用</strong>。若從未收到請求，可於備註說明。",
+        doc: ["若有受理紀錄請附上；若從未收到請求，可於備註說明"]
+      },
+      {
+        id: "q1-3", num: "3",
+        title: "處室所蒐集之個人資料，是否確保其正確性與一致性？",
+        tag: "changed",
+        what: "處室保有的個資有沒有定期更新、確保資料是正確的，不是過時或錯誤的資料。",
+        comply: ["有機制確認個資是最新狀態（例如每學年更新學生聯絡資料）", "發現資料有誤時有更正流程"],
+        na: "若處室完全不保有個資，可勾選不適用並說明。",
+        doc: ["資料更新紀錄", "系統截圖"]
+      },
+      {
+        id: "q1-4", num: "4",
+        title: "處室蒐集個人資料時，是否依規定告知當事人蒐集目的、利用方式及其權益？",
+        tag: "new",
+        what: "處室在收集個資的時候（例如發表單、填寫報名資料），有沒有告訴對方「我為什麼要收這些資料、會怎麼用、你有什麼權利」。",
+        comply: ["蒐集個資的表單或流程中有告知說明（書面通知、網站公告、口頭告知等任一方式均可）", "告知內容包含：蒐集目的、利用方式、當事人的查詢／更正／刪除權利"],
+        na: "若處室完全不直接蒐集個資（資料全由其他單位蒐集後轉交），可勾選不適用並說明。",
+        doc: ["個資告知同意書", "報名表上的告知聲明", "網站公告截圖"]
+      },
+      {
+        id: "q1-5", num: "5",
+        title: "處室是否定期執行個人資料檔案盤點作業？",
+        tag: "changed",
+        what: "處室有沒有按照學校盤點計畫，每年完成個資盤點清冊的填寫與繳交。",
+        comply: ["本年度已完成個人資料盤點清冊並繳交", "盤點內容完整（涵蓋個資類別、保存期限、控制措施等欄位）"],
+        na: "此題對所有處室都適用，<strong>不應勾選不適用</strong>。",
+        doc: ["個人資料盤點清冊（已繳交版本）"]
+      },
+      {
+        id: "q1-6", num: "6",
+        title: "是否定期執行處室個人資料風險評估作業？",
+        tag: "changed",
+        what: "處室在完成盤點清冊時，有沒有同步計算每個個資檔案的風險值（個資價值 × 衝擊程度 × 可能性）。風險評估與盤點作業是綁在一起的。",
+        comply: ["盤點清冊中有填寫風險評估欄位", "風險值計算方式符合學校規定（個資價值 × Max衝擊 × Max可能性）"],
+        na: "此題與盤點作業綁定，完成盤點的處室均應填寫，<strong>不應勾選不適用</strong>。",
+        doc: ["個人資料盤點清冊（含風險評估欄位）"]
+      },
+      {
+        id: "q1-7", num: "7",
+        title: "處室如有委外業務，是否對委外廠商執行安全要求與監督？",
+        tag: "changed",
+        what: "如果處室有請外部廠商協助處理涉及個資的業務（例如委外印製含個資的文件、外包系統維護），有沒有在合約中要求廠商保護個資，並實際監督執行。",
+        comply: ["委外合約中有個資保護條款（含資料不得外洩、合約終止後資料處置等）", "有實際確認廠商遵守（例如定期查核、要求廠商提供說明）"],
+        na: "處室完全沒有涉及個資的委外業務，可勾選不適用並說明。",
+        doc: ["委外合約（含個資保護條款頁面）", "查核紀錄"]
+      }
+    ]
+  },
+  {
+    id: "s2", num: "二", zh: "實體安全管理",
+    en: "Physical Security Management",
+    questions: [
+      {
+        id: "q2-1", num: "1",
+        title: "是否妥善存放含個資之紙本文件及可攜式儲存媒體？",
+        what: "含有個資的紙本資料（例如學生資料表、教職員名冊）和隨身碟、外接硬碟等，有沒有放在上鎖的地方，不讓閒雜人等隨意取得。",
+        comply: ["含個資的紙本文件存放於上鎖的檔案櫃或有門禁的空間", "可攜式儲存媒體有專人保管或存放於上鎖處", "辦公室無人時個資文件不會隨意放在桌上"],
+        na: "若處室完全不保有紙本個資或可攜式儲存媒體，可勾選不適用並說明。",
+        doc: ["現場照片（檔案櫃上鎖狀態）", "盤點清冊中的控制措施欄位"]
+      },
+      {
+        id: "q2-2", num: "2",
+        title: "是否避免含個資之影印或傳真文件遺留？",
+        what: "用影印機印出含個資的文件，或傳真收到含個資的資料，有沒有及時取回，不讓文件留在機器旁邊被其他人看到。",
+        comply: ["列印含個資文件後立即取回，不長時間放在印表機旁", "傳真收到含個資文件後立即取走並妥善保存"],
+        na: "若處室不使用影印機或傳真機處理個資，可勾選不適用並說明。",
+        doc: ["此題以現場查核為主，無需特定文件"]
+      },
+      {
+        id: "q2-3", num: "3",
+        title: "敏感資料存放區域是否設有人員監管或門禁管理措施？",
+        what: "放有重要個資的地方（例如人事資料室、存放學生資料的房間），有沒有門禁管制或專人看管，不是任何人都能隨便進去。",
+        comply: ["敏感資料存放區域有門鎖或門禁系統", "只有授權人員可以進入", "若無獨立空間，有其他替代管控措施（例如上鎖的專用檔案櫃）"],
+        na: "若處室沒有專門存放敏感資料的區域，可勾選不適用並說明替代的保護措施。",
+        doc: ["門禁設備照片", "現場查核紀錄"]
+      }
+    ]
+  },
+  {
+    id: "s3", num: "三", zh: "資料授權與傳輸要求",
+    en: "Data Authorization and Transmission Requirements",
+    questions: [
+      {
+        id: "q3-1", num: "1",
+        title: "處室是否依業務需求授權個人資料存取權限？",
+        tag: "changed",
+        what: "能看到個資的人，是不是只有業務上真正需要的人？有沒有做到「需要才給權限」，而不是所有人都能看到所有資料。",
+        comply: ["系統或資料夾的個資存取權限有依職責設定，不是全體開放", "人員離職或調職後權限有即時移除或調整"],
+        na: "若處室完全不保有電子個資，僅有紙本（已在第二節管控），可勾選不適用並說明。",
+        doc: ["系統權限設定截圖", "資料夾存取權限截圖"]
+      },
+      {
+        id: "q3-2", num: "2",
+        title: "傳輸個資檔案時，是否採用加密或密碼保護措施？",
+        tag: "changed",
+        what: "用 email 或其他方式傳送含個資的檔案給別人時，有沒有對檔案加密或設定開啟密碼，避免傳錯人或被攔截時個資外洩。",
+        comply: ["傳送含個資檔案時有加密（例如 PDF 加密、壓縮檔設密碼）或採用加密傳輸管道", "密碼透過不同管道告知收件人（例如電話告知，不在同一封 email 中附上）"],
+        na: "若處室從不以電子方式傳輸個資，可勾選不適用並說明。",
+        doc: ["加密傳輸的操作示範截圖或說明文件"]
+      }
+    ]
+  },
+  {
+    id: "s4", num: "四", zh: "可攜式儲存媒體管理及再利用",
+    en: "Management and Reuse of Portable Storage Media",
+    questions: [
+      {
+        id: "q4-1", num: "1",
+        title: "存放敏感資料之可攜式儲存媒體，是否設有密碼保護措施？",
+        what: "如果處室有用隨身碟或外接硬碟存放個資，這些設備有沒有設定密碼，萬一遺失也不會讓人直接讀取資料。",
+        comply: ["存有個資的隨身碟或外接硬碟有密碼保護或加密功能", "密碼強度符合基本要求（非簡單數字）"],
+        na: "處室完全沒有使用可攜式儲存媒體存放個資，可勾選不適用並說明。",
+        doc: ["加密設定截圖"]
+      },
+      {
+        id: "q4-2", num: "2",
+        title: "是否由專人管理可攜式儲存媒體，以防止遺失或遭未授權使用？",
+        what: "處室用來存放個資的隨身碟或外接硬碟，有沒有指定專人負責保管，不是大家共用隨手拿。",
+        comply: ["有指定人員負責保管", "使用紀錄可查詢（誰用了、什麼時候用）"],
+        na: "處室完全沒有使用可攜式儲存媒體存放個資，可勾選不適用並說明。",
+        doc: ["保管人員指定紀錄", "使用登記簿"]
+      }
+    ]
+  },
+  {
+    id: "s5", num: "五", zh: "人員及資料安全",
+    en: "Personnel and Data Security",
+    questions: [
+      {
+        id: "q5-1", num: "1",
+        title: "處室人員是否遵守個人資料保密相關規定？",
+        tag: "changed",
+        what: "處室的人有沒有按照學校規定保護個資，例如不隨意把學生或教職員的個資告訴不相關的人、離開位置時鎖定電腦等基本保密行為。",
+        comply: ["處室人員了解個資保密義務（有參加過教育訓練）", "未發生個資不當洩漏事件", "日常作業中有基本保密習慣（螢幕不讓閒人看、個資文件不隨意放置）"],
+        na: "此題對所有處室都適用，<strong>不應勾選不適用</strong>。",
+        doc: ["教育訓練出席紀錄", "保密切結書"]
+      },
+      {
+        id: "q5-2", num: "2",
+        title: "處室人員離職或調職時，是否落實個資檔案交接與權限移除？",
+        tag: "changed",
+        what: "當處室有人離職或調到其他單位，有沒有確實把個資相關的業務交接給下一個人，同時把離職或調職者的系統權限關掉。",
+        comply: ["離職或調職時有完成個資業務交接（含紙本文件、電子檔案、系統帳號）", "帳號權限在離職或調職當日或前後一個工作天內移除", "有交接紀錄可查"],
+        na: "若近一年內處室沒有發生人員離職或調職，可勾選不適用並說明。",
+        doc: ["交接清單", "帳號停用紀錄"]
+      }
+    ]
+  },
+  {
+    id: "s6", num: "六", zh: "個人資料檔案刪除與銷毀作業",
+    en: "Deletion and Destruction of Personal Data Files",
+    questions: [
+      {
+        id: "q6-1", num: "1",
+        title: "是否依規定刪除或銷毀個資？",
+        tag: "changed",
+        what: "保存期限到了的個資，有沒有按規定處理掉，不是一直留著不刪。",
+        comply: ["處室清楚各類個資的保存期限（可參照盤點清冊）", "有定期檢視是否有到期個資需要銷毀", "到期的個資有實際執行刪除或銷毀"],
+        na: "若處室保有的個資均在保存期限內，尚無需銷毀，可勾選不適用並說明預計的保存期限及到期時間。",
+        doc: ["盤點清冊中的保存期限欄位", "銷毀紀錄"]
+      },
+      {
+        id: "q6-2", num: "2",
+        title: "是否留存個人資料檔案刪除或銷毀紀錄（照片或錄影）？",
+        tag: "changed",
+        what: "執行個資銷毀時，有沒有留下紀錄（例如碎紙時拍照、刪除電子檔時截圖），證明銷毀確實有做，紀錄需保存五年。",
+        comply: ["每次銷毀作業都有留下照片、錄影或銷毀清單", "紀錄保存期限至少五年", "紀錄內容包含日期、地點、銷毀方式"],
+        na: "若近一年內沒有執行過任何個資銷毀，可勾選不適用並說明原因（例如個資均在保存期限內）。",
+        doc: ["銷毀紀錄表", "照片或錄影檔案"]
+      },
+      {
+        id: "q6-3", num: "3",
+        title: "處室如有業務終止或特定目的消失之情形，是否依規定刪除或銷毀相關個人資料？",
+        tag: "new",
+        what: "如果處室某項業務停辦了，或者當初蒐集資料的目的已經達成，有沒有把那批個資依規定處理掉，而不是繼續留著。",
+        comply: ["業務終止時有清查相關個資並依規定銷毀", "有留存銷毀紀錄"],
+        na: "若近一年內處室沒有發生業務終止或特定目的消失的情形，可勾選不適用並說明。",
+        doc: ["業務終止相關個資銷毀紀錄"]
+      }
+    ]
+  },
+  {
+    id: "s7", num: "七", zh: "內部管理",
+    en: "Internal Management",
+    questions: [
+      {
+        id: "q7-1", num: "1",
+        title: "處室是否定期檢視個人資料管理執行情形？",
+        what: "處室有沒有主動檢視自己的個資管理狀況，不是等到稽核才臨時整理，而是平時就有在注意。",
+        comply: ["本年度已完成個資自我檢查表的填寫", "對於去年發現的問題有追蹤改善情況"],
+        na: "此題對所有處室都適用，<strong>不應勾選不適用</strong>。",
+        doc: ["本年度自我檢查表", "去年改善追蹤紀錄"]
+      },
+      {
+        id: "q7-2", num: "2",
+        title: "發現個資管理缺失時，是否進行改善與追蹤？",
+        what: "如果在檢視過程中或稽核中發現個資管理有問題，有沒有實際去改善，而且有持續追蹤確認改善完成。",
+        comply: ["缺失有明確的改善措施和預計完成時間", "改善完成後有紀錄確認"],
+        na: "若本年度自我檢查均符合，無缺失，可勾選不適用。",
+        doc: ["改善計畫", "追蹤紀錄"]
+      }
+    ]
+  },
+  {
+    id: "s8", num: "八", zh: "事故預防、應變與通報機制",
+    en: "Incident Prevention, Response, and Notification Mechanism",
+    questions: [
+      {
+        id: "q8-1", num: "1",
+        title: "處室是否知悉個資相關請求之受理窗口及處理流程？",
+        what: "處室人員知不知道，當有人（學生、家長、教職員）要求查閱、更正或刪除自己的個資時，應該找誰、怎麼處理。",
+        comply: ["處室人員知道受理窗口（學生個資→發展事務處；教職員個資→人事室）", "知道收到請求後的基本處理流程（記錄、轉交、回覆時限）"],
+        na: "此題對所有處室都適用，<strong>不應勾選不適用</strong>。",
+        doc: ["教育訓練出席紀錄", "相關公告或通知文件"]
+      },
+      {
+        id: "q8-2", num: "2",
+        title: "發生個資事件時，處室是否依規定進行通報？",
+        what: "如果發生個資外洩或疑似外洩的事件（例如含個資的文件遺失、email 寄錯人），處室有沒有依規定立即通報給人事室。",
+        comply: ["知道發生個資事件時要通報人事室（個資管理單位）", "若曾發生事件，有依規定在合理時間內完成通報"],
+        na: "若近一年內未發生任何個資事件，可勾選不適用並說明。若曾發生事件，<strong>此題不得勾選不適用</strong>。",
+        doc: ["若曾發生事件請附通報紀錄；若無事件可於備註說明"]
+      },
+      {
+        id: "q8-3", num: "3",
+        title: "發生影響當事人權益之個資事件時，處室是否配合辦理相關通知及處理作業？",
+        what: "如果發生的個資事件影響到當事人（例如學生資料外洩），處室有沒有配合人事室通知受影響的當事人，並協助後續處理。",
+        comply: ["知道有責任配合通知受影響的當事人", "若曾發生此類事件，有依規定配合辦理"],
+        na: "若近一年內未發生影響當事人的個資事件，可勾選不適用並說明。",
+        doc: ["若曾發生事件請附通知紀錄；若無事件可於備註說明"]
+      }
+    ]
+  }
+];
+
+// ── Icons SVG ────────────────────────────────────────
+const ICON_WHAT   = `<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>`;
+const ICON_CHECK  = `<svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>`;
+const ICON_NA     = `<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>`;
+const ICON_DOC    = `<svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>`;
+const ICON_CHEV   = `<svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>`;
+
+// ── Render ───────────────────────────────────────────
+function tagHTML(tag) {
+  if (!tag) return '';
+  if (tag === 'new')     return `<span class="tag tag-new"><span class="tag-dot"></span>新增題目</span>`;
+  if (tag === 'changed') return `<span class="tag tag-changed"><span class="tag-dot"></span>措辭調整</span>`;
+  return '';
+}
+
+function listHTML(items) {
+  if (!items || items.length === 0) return '';
+  if (items.length === 1) return `<span>${items[0]}</span>`;
+  return `<ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>`;
+}
+
+function renderQuestion(q) {
+  return `
+<div class="q-card" id="${q.id}" data-searchable="${q.title} ${q.what} ${(q.comply||[]).join(' ')}">
+  <div class="q-header">
+    <div class="q-num">${q.num}</div>
+    <div class="q-title-wrap">
+      <div class="q-title">${q.title}</div>
+      ${q.tag ? `<div class="q-tags">${tagHTML(q.tag)}</div>` : ''}
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="q-section">
+      <div class="q-section-icon icon-what">${ICON_WHAT}</div>
+      <div class="q-section-content">
+        <div class="q-section-label label-what">這題在問什麼</div>
+        <div class="q-section-text">${q.what}</div>
+      </div>
+    </div>
+    <div class="q-section">
+      <div class="q-section-icon icon-comply">${ICON_CHECK}</div>
+      <div class="q-section-content">
+        <div class="q-section-label label-comply">符合的判斷標準</div>
+        <div class="q-section-text">${listHTML(q.comply)}</div>
+      </div>
+    </div>
+    <div class="q-section">
+      <div class="q-section-icon icon-na">${ICON_NA}</div>
+      <div class="q-section-content">
+        <div class="q-section-label label-na">不適用情境</div>
+        <div class="q-section-text">${q.na}</div>
+      </div>
+    </div>
+    <div class="q-section">
+      <div class="q-section-icon icon-doc">${ICON_DOC}</div>
+      <div class="q-section-content">
+        <div class="q-section-label label-doc">建議佐證文件</div>
+        <div class="q-section-text">${listHTML(q.doc)}</div>
+      </div>
+    </div>
+  </div>
+</div>`;
+}
+
+function renderSection(sec) {
+  const qs = sec.questions.map(renderQuestion).join('');
+  return `
+<div class="section-block" id="${sec.id}">
+  <div class="section-header" onclick="toggleSection('${sec.id}')">
+    <div class="section-num-badge">${sec.num}</div>
+    <div class="section-title-block">
+      <div class="section-title-zh">${sec.zh}</div>
+      <div class="section-title-en">${sec.en}</div>
+    </div>
+    <div class="section-meta">
+      <span class="section-q-count">${sec.questions.length} 題</span>
+      <div class="section-toggle">${ICON_CHEV}</div>
+    </div>
+  </div>
+  <div class="section-divider"></div>
+  <div class="section-content">${qs}</div>
+</div>`;
+}
+
+function renderNav() {
+  const nav = document.getElementById('navList');
+  nav.innerHTML = SECTIONS.map(sec => `
+<div class="nav-section">
+  <button class="nav-section-btn open" onclick="toggleNavSection(this, '${sec.id}')">
+    <div class="nav-num">${sec.num}</div>
+    <span class="nav-title">${sec.zh}</span>
+    <span class="nav-count">${sec.questions.length}</span>
+    <svg class="nav-chevron" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+  </button>
+  <div class="nav-items open">
+    ${sec.questions.map(q => `<a class="nav-item" href="#${q.id}">${q.num}. ${q.title.substring(0,28)}${q.title.length>28?'…':''}</a>`).join('')}
+  </div>
+</div>`).join('');
+}
+
+// ── Init ─────────────────────────────────────────────
+document.getElementById('sectionsContainer').innerHTML = SECTIONS.map(renderSection).join('');
+renderNav();
+
+// ── Toggle Section ───────────────────────────────────
+function toggleSection(id) {
+  const block = document.getElementById(id);
+  block.classList.toggle('collapsed');
+}
+
+function toggleNavSection(btn, sectionId) {
+  btn.classList.toggle('open');
+  const items = btn.nextElementSibling;
+  items.classList.toggle('open');
+  // also collapse/expand main section
+  const block = document.getElementById(sectionId);
+  if (btn.classList.contains('open')) {
+    block.classList.remove('collapsed');
+  } else {
+    block.classList.add('collapsed');
+  }
+}
+
+// ── Search ───────────────────────────────────────────
+let searchTimeout;
+document.getElementById('searchInput').addEventListener('input', function() {
+  clearTimeout(searchTimeout);
+  searchTimeout = setTimeout(() => doSearch(this.value.trim()), 200);
+});
+
+function doSearch(query) {
+  // Clear highlights
+  document.querySelectorAll('.search-hl').forEach(el => {
+    el.outerHTML = el.textContent;
+  });
+  document.querySelectorAll('.q-card').forEach(c => c.classList.remove('highlight'));
+
+  const noRes = document.getElementById('noResults');
+  const container = document.getElementById('sectionsContainer');
+
+  if (!query) {
+    container.style.display = '';
+    noRes.style.display = 'none';
+    document.querySelectorAll('.section-block').forEach(b => b.style.display = '');
+    document.querySelectorAll('.q-card').forEach(c => c.style.display = '');
+    return;
+  }
+
+  const kw = query.toLowerCase();
+  let found = 0;
+
+  document.querySelectorAll('.section-block').forEach(sec => {
+    let secFound = 0;
+    sec.querySelectorAll('.q-card').forEach(card => {
+      const searchable = card.dataset.searchable.toLowerCase();
+      if (searchable.includes(kw)) {
+        card.style.display = '';
+        card.classList.add('highlight');
+        // expand section
+        sec.classList.remove('collapsed');
+        secFound++; found++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+    sec.style.display = secFound > 0 ? '' : 'none';
+  });
+
+  noRes.style.display = found === 0 ? 'block' : 'none';
+  container.style.display = found === 0 ? 'none' : '';
+}
+
+// ── Active nav on scroll ─────────────────────────────
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = e.target.id;
+      document.querySelectorAll('.nav-item').forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+      });
+      document.querySelectorAll('.nav-section-btn').forEach(btn => {
+        const related = btn.nextElementSibling?.querySelector(`[href="#${id}"]`);
+        btn.classList.toggle('active', !!related);
+      });
+    }
+  });
+}, { rootMargin: '-10% 0px -80% 0px' });
+
+document.querySelectorAll('.q-card').forEach(el => observer.observe(el));
+
+// ── Back to top ──────────────────────────────────────
+const backTop = document.getElementById('backTop');
+window.addEventListener('scroll', () => {
+  backTop.classList.toggle('visible', window.scrollY > 400);
+});
+backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// ── Mobile menu ──────────────────────────────────────
+document.getElementById('menuBtn').addEventListener('click', () => {
+  document.getElementById('sidebar').classList.toggle('open');
+});
+</script>
+</body>
+</html>
